@@ -16,6 +16,8 @@ export type PropertyImage = {
     sort_order: number;
 };
 
+export type Amenity = { id: number; slug: string; name_fa: string };
+
 export type PropertySummary = {
     id: string;
     title: string;

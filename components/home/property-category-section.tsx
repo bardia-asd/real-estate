@@ -1,5 +1,5 @@
 import { PROPERTY_CATEGORIES } from "@/constants/properties";
-import SectionHeader from "./section-header";
+import SectionHeader from "../section-header";
 import Shell from "../ui/shell";
 import { ImageCard } from "../property/image-card";
 

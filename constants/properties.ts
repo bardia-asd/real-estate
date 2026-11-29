@@ -121,3 +121,18 @@ export const POPULAR_LOCATIONS = [
         href: "/properties?location=mashhad",
     },
 ];
+
+export const BEDROOM_OPTIONS = [
+    { label: "۱+", value: "1" },
+    { label: "۲+", value: "2" },
+    { label: "۳+", value: "3" },
+    { label: "۴+", value: "4" },
+    { label: "۵+", value: "5" },
+] as const;
+
+export const BATHROOM_OPTIONS = [
+    { label: "۱+", value: "1" },
+    { label: "۲+", value: "2" },
+    { label: "۳+", value: "3" },
+    { label: "۴+", value: "4" },
+] as const;

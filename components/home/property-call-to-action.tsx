@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Shell from "../ui/shell";
 import { Button } from "../ui/button";
-import SectionHeader from "./section-header";
+import SectionHeader from "../section-header";
 
 const PropertyCallToAction = () => {
     return (
-        <section className="py-14 lg:py-28">
+        <section className="py-14 lg:py-28 px-5">
             <Shell className="relative overflow-hidden rounded-4xl bg-primary px-6 py-14 sm:px-12 lg:py-20">
                 <SectionHeader
                     align="center"

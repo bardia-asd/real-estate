@@ -32,9 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             dir="rtl"
             className={`${vazirmatn.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
-                <Header />
-                <RTLProvider>{children}</RTLProvider>
-                <Footer />
+                <RTLProvider>
+                    <Header />
+                    <main className="flex-1 flex flex-col">{children}</main>
+                    <Footer />
+                </RTLProvider>
             </body>
         </html>
     );

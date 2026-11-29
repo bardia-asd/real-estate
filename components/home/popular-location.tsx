@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Shell from "../ui/shell";
 import { Button } from "../ui/button";
-import SectionHeader from "./section-header";
+import SectionHeader from "../section-header";
 import { ImageCard } from "../property/image-card";
 import { POPULAR_LOCATIONS } from "@/constants/properties";
 

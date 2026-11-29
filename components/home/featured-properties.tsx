@@ -1,6 +1,6 @@
 import { getFeaturedProperties } from "@/services/properties";
 import PropertyCard from "../property/property-card";
-import SectionHeader from "./section-header";
+import SectionHeader from "../section-header";
 import { Button } from "../ui/button";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";

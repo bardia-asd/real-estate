@@ -5,12 +5,12 @@ import PopularLocation from "@/components/home/popular-location";
 import PropertyCallToAction from "@/components/home/property-call-to-action";
 import PropertyCategorySection from "@/components/home/property-category-section";
 import TrustSection from "@/components/home/trust-section";
-import { PropertyGridSkeleton } from "@/components/property/property-card-skeleton";
+import { PropertyGridSkeleton } from "@/components/skeletons/property-card-skeleton";
 import { Suspense } from "react";
 
 const HomePage = () => {
     return (
-        <main className="min-h-screen flex flex-col">
+        <>
             <Hero />
             <Suspense fallback={<PropertyGridSkeleton />}>
                 <FeaturedProperties />
@@ -20,7 +20,7 @@ const HomePage = () => {
             <TrustSection />
             <PopularLocation />
             <PropertyCallToAction />
-        </main>
+        </>
     );
 };
 

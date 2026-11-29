@@ -13,7 +13,7 @@ const Shell = ({
 }: ShellProps) => {
     return (
         <Comp
-            className={cn("container mx-auto max-w-7xl px-5", className)}
+            className={cn("container mx-auto xl:max-w-7xl px-5", className)}
             {...props}>
             {children}
         </Comp>

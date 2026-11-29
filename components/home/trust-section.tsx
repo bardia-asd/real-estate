@@ -1,6 +1,6 @@
 import { TRUSTED_ITEMS } from "@/constants/properties";
 import Shell from "../ui/shell";
-import SectionHeader from "./section-header";
+import SectionHeader from "../section-header";
 
 const TrustSection = () => {
     return (

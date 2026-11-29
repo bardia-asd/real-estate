@@ -1,6 +1,7 @@
 import Image from "next/image";
 import PropertySearchForm from "../property/property-search-form";
 import Shell from "../ui/shell";
+import { Suspense } from "react";
 
 const Hero = () => {
     return (
@@ -39,7 +40,11 @@ const Hero = () => {
                 </div>
 
                 {/* Property search form */}
-                <PropertySearchForm />
+                <div className="mt-5 lg:mt-10">
+                    <Suspense fallback={null}>
+                        <PropertySearchForm />
+                    </Suspense>
+                </div>
             </Shell>
 
             {/* Gradient overlay for text readability */}

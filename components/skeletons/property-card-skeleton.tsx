@@ -1,5 +1,6 @@
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Shell from "../ui/shell";
 
 export function PropertyCardSkeleton() {
     return (
@@ -32,7 +33,7 @@ export function PropertyCardSkeleton() {
 
 export function PropertyGridSkeleton({ count = 4 }: { count?: number }) {
     return (
-        <div className="container mx-auto px-4 py-14 lg:py-28">
+        <Shell className="py-14 lg:py-28">
             <div aria-busy="true">
                 <p role="status" className="sr-only">
                     در حال بارگذاری املاک…
@@ -43,6 +44,6 @@ export function PropertyGridSkeleton({ count = 4 }: { count?: number }) {
                     ))}
                 </div>
             </div>
-        </div>
+        </Shell>
     );
 }
