@@ -1,10 +1,10 @@
 import { getFeaturedProperties } from "@/services/properties";
-import PropertyCard from "../property/property-card";
 import SectionHeader from "../section-header";
 import { Button } from "../ui/button";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Shell from "../ui/shell";
+import PropertyGrid from "../property/property-gird";
 
 const FeaturedProperties = async () => {
     const properties = await getFeaturedProperties();
@@ -33,11 +33,11 @@ const FeaturedProperties = async () => {
                         </Button>
                     }
                 />
-                <div className="mt-10 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
-                    {properties.map((property) => (
-                        <PropertyCard key={property.id} property={property} />
-                    ))}
-                </div>
+                <PropertyGrid
+                    properties={properties}
+                    columns={4}
+                    className="mt-10 lg:mt-12"
+                />
             </Shell>
         </section>
     );

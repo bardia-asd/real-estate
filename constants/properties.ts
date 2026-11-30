@@ -94,31 +94,31 @@ export const TRUSTED_ITEMS = [
 export const POPULAR_LOCATIONS = [
     {
         image: "/locations/tehran.webp",
-        alt: "نمای شهر تهران با برج میلاد و رشته‌کوه البرز",
-        title: "تهران",
-        subtitle: "استان تهران",
-        href: "/properties?location=tehran",
+        alt: "نمایی از محله الهیه تهران",
+        title: "الهیه",
+        subtitle: "منطقه ۱ تهران",
+        href: "/properties?location=الهیه",
     },
     {
         image: "/locations/isfahan.webp",
-        alt: "میدان نقش جهان و مسجد شیخ لطف‌الله در اصفهان",
-        title: "اصفهان",
-        subtitle: "استان اصفهان",
-        href: "/properties?location=isfahan",
+        alt: "نمایی از میدان ونک تهران",
+        title: "ونک",
+        subtitle: "منطقه ۳ تهران",
+        href: "/properties?location=ونک",
     },
     {
         image: "/locations/shiraz.webp",
-        alt: "نمایی از شهر شیراز و دروازه قرآن",
-        title: "شیراز",
-        subtitle: "استان فارس",
-        href: "/properties?location=shiraz",
+        alt: "نمایی از محله پونک تهران",
+        title: "پونک",
+        subtitle: "منطقه ۵ تهران",
+        href: "/properties?location=پونک",
     },
     {
         image: "/locations/mashhad.webp",
-        alt: "نمایی از شهر مشهد",
-        title: "مشهد",
-        subtitle: "استان خراسان رضوی",
-        href: "/properties?location=mashhad",
+        alt: "نمایی از محله تهرانپارس تهران",
+        title: "تهرانپارس",
+        subtitle: "منطقه ۴ و ۸ تهران",
+        href: "/properties?location=تهرانپارس",
     },
 ];
 
@@ -135,4 +135,13 @@ export const BATHROOM_OPTIONS = [
     { label: "۲+", value: "2" },
     { label: "۳+", value: "3" },
     { label: "۴+", value: "4" },
+] as const;
+
+export const PROPERTY_SORT_OPTIONS = [
+    { value: "newest", label: "جدیدترین" },
+    { value: "oldest", label: "قدیمی‌ترین" },
+    { value: "price_asc", label: "ارزان‌ترین" },
+    { value: "price_desc", label: "گران‌ترین" },
+    { value: "area_asc", label: "کمترین متراژ" },
+    { value: "area_desc", label: "بیشترین متراژ" },
 ] as const;

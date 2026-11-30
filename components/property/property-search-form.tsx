@@ -95,7 +95,7 @@ const PropertySearchForm = () => {
     return (
         <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border  bg-background/95 p-3 shadow-card">
+            className="rounded-2xl border bg-white/95 p-3 shadow-card">
             {/* Select the listing type and update the available price ranges */}
             <ToggleGroup
                 type="single"

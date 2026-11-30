@@ -79,10 +79,11 @@ const PropertyFilters = ({ amenities, onApply }: PropertyFiltersProps) => {
     const handleReset = () => {
         setFilters(DEFAULT_FILTERS);
         setMany({}, { path: "/properties", reset: true });
+        onApply?.();
     };
 
     return (
-        <div className="flex h-full flex-col lg:max-h-[calc(100dvh-12rem)]">
+        <div className="flex min-h-0 flex-1 flex-col lg:max-h-[calc(100dvh-12rem)]">
             <FieldGroup className="flex-1 overflow-y-auto divide-y divide-border *:py-4 *:px-5">
                 {/* Price range filters */}
                 <FieldSet>

@@ -6,13 +6,19 @@ import PropertyCallToAction from "@/components/home/property-call-to-action";
 import PropertyCategorySection from "@/components/home/property-category-section";
 import TrustSection from "@/components/home/trust-section";
 import { PropertyGridSkeleton } from "@/components/skeletons/property-card-skeleton";
+import Shell from "@/components/ui/shell";
 import { Suspense } from "react";
 
 const HomePage = () => {
     return (
         <>
             <Hero />
-            <Suspense fallback={<PropertyGridSkeleton />}>
+            <Suspense
+                fallback={
+                    <Shell className="py-14 lg:py-28">
+                        <PropertyGridSkeleton />
+                    </Shell>
+                }>
                 <FeaturedProperties />
             </Suspense>
             <MortgageCalculatorSection />

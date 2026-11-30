@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 const PropertyFiltersSidebar = ({ amenities }: { amenities: Amenity[] }) => {
     return (
-        <aside className="hidden lg:block lg:sticky">
+        <aside className="hidden lg:block lg:sticky lg:top-20">
             <Card>
                 <CardHeader className="border-b">
                     <CardTitle>فیلترها</CardTitle>

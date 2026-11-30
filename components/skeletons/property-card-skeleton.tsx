@@ -1,6 +1,7 @@
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import Shell from "../ui/shell";
+import { GRID_COLUMNS, GridColumns } from "../property/property-gird";
+import { cn } from "cn";
 
 export function PropertyCardSkeleton() {
     return (
@@ -31,19 +32,29 @@ export function PropertyCardSkeleton() {
     );
 }
 
-export function PropertyGridSkeleton({ count = 4 }: { count?: number }) {
+export function PropertyGridSkeleton({
+    count = 4,
+    columns = 4,
+    className,
+}: {
+    count?: number;
+    columns?: GridColumns;
+    className?: string;
+}) {
     return (
-        <Shell className="py-14 lg:py-28">
-            <div aria-busy="true">
-                <p role="status" className="sr-only">
-                    در حال بارگذاری املاک…
-                </p>
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                    {Array.from({ length: count }, (_, i) => (
-                        <PropertyCardSkeleton key={i} />
-                    ))}
-                </div>
+        <div aria-busy="true" className={className}>
+            <p role="status" className="sr-only">
+                در حال بارگذاری املاک…
+            </p>
+            <div
+                className={cn(
+                    "grid gap-6 grid-cols-1 sm:grid-cols-2",
+                    GRID_COLUMNS[columns],
+                )}>
+                {Array.from({ length: count }, (_, i) => (
+                    <PropertyCardSkeleton key={i} />
+                ))}
             </div>
-        </Shell>
+        </div>
     );
 }
