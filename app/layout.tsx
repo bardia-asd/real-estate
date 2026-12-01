@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { RTLProvider } from "@/providers/direction-provider";
-
-const vazirmatn = localFont({
-    src: "./fonts/Vazirmatn[wght].woff2",
-    display: "swap",
-    weight: "100 900",
-    variable: "--font-vazirmatn",
-});
+import { vazirmatn } from "./fonts";
 
 export const metadata: Metadata = {
     title: {

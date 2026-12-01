@@ -26,7 +26,14 @@ export const getFeaturedProperties = async (): Promise<PropertySummary[]> => {
         .order("created_at", { ascending: false })
         .range(0, 3);
 
-    if (error) throw new Error(error.message);
+    if (error) {
+        console.error("[getFeaturedProperties]", error);
+
+        throw new Error("Failed to fetch featured properties", {
+            cause: error,
+        });
+    }
+
     return data ?? [];
 };
 
@@ -38,10 +45,16 @@ export const getAmenities = async (): Promise<Amenity[]> => {
 
     const { data, error } = await supabase
         .from("features")
-        .select(`id, slug, name_fa`)
+        .select("id, slug, name_fa")
         .order("name_fa");
 
-    if (error) throw new Error(error.message);
+    if (error) {
+        console.error("[getAmenities]", error);
+
+        throw new Error("Failed to fetch amenities", {
+            cause: error,
+        });
+    }
 
     return data ?? [];
 };
@@ -103,6 +116,16 @@ export const getProperties = async (
 
     const { data, count, error } = await query;
 
-    if (error) throw new Error(error.message);
-    return { items: data ?? [], total: count ?? 0 };
+    if (error) {
+        console.error("[getProperties]", error);
+
+        throw new Error("Failed to fetch properties", {
+            cause: error,
+        });
+    }
+
+    return {
+        items: data ?? [],
+        total: count ?? 0,
+    };
 };
