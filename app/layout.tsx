@@ -4,6 +4,7 @@ import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { RTLProvider } from "@/providers/direction-provider";
 import { vazirmatn } from "./fonts";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
     title: {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     <Header />
                     <main className="flex-1 flex flex-col">{children}</main>
                     <Footer />
+                    <Toaster position="bottom-right" />
                 </RTLProvider>
             </body>
         </html>

@@ -129,3 +129,19 @@ export const getProperties = async (
         total: count ?? 0,
     };
 };
+
+export const getPropertyBySlug = async (slug: string) => {
+    const cookieStore = await cookies();
+    const supabase = createClient(cookieStore);
+
+    const { data, error } = await supabase
+        .from("properties")
+        .select(
+            `*, neighborhoods(name_fa), property_images(id, storage_path, alt_text, is_cover)`,
+        )
+        .eq("slug", slug)
+        .maybeSingle();
+
+    if (error) throw new Error(error.message);
+    return data;
+};

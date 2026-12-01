@@ -13,7 +13,6 @@ export type PropertyImage = {
     storage_path: string;
     alt_text: string;
     is_cover: boolean;
-    sort_order: number;
 };
 
 export type Amenity = { id: number; slug: string; name_fa: string };

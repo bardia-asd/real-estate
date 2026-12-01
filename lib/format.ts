@@ -14,3 +14,21 @@ export const formatArea = (sqm: number): string =>
 export function formatPropertyType(type: string) {
     return PROPERTY_TYPES.find((item) => item.value === type)?.label ?? type;
 }
+
+export const formatYear = (year: number): string =>
+    new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric",
+    }).format(new Date(year, 0, 1));
+
+export const formatFurnishingStatus = (status: string | null): string => {
+    switch (status) {
+        case "furnished":
+            return "مبله";
+        case "semi_furnished":
+            return "نیمه‌مبله";
+        case "unfurnished":
+            return "بدون مبلمان";
+        default:
+            return "ثبت نشده";
+    }
+};
