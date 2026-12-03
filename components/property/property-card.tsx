@@ -117,16 +117,18 @@ const PropertyCard = ({
                         </h3>
 
                         {/* Display the property's address */}
-                        <CardDescription className="mt-1.5 flex items-start gap-1.5">
-                            <MapPin
-                                size={14}
-                                aria-hidden="true"
-                                className="mt-0.5 shrink-0"
-                            />
-                            <span className="line-clamp-2">
-                                {property.address}
-                            </span>
-                        </CardDescription>
+                        {property.address && (
+                            <CardDescription className="mt-1.5 flex items-start gap-1.5">
+                                <MapPin
+                                    size={14}
+                                    aria-hidden="true"
+                                    className="mt-0.5 shrink-0"
+                                />
+                                <span className="line-clamp-2">
+                                    {property.address}
+                                </span>
+                            </CardDescription>
+                        )}
                     </CardContent>
 
                     <CardFooter className="mt-auto flex-col">
@@ -136,15 +138,23 @@ const PropertyCard = ({
                             className="flex w-full flex-wrap items-center gap-4 text-sm text-muted-foreground">
                             <li className="flex items-center gap-1.5">
                                 <BedDouble size={14} aria-hidden="true" />
-                                {toPersianNumber(property.bedrooms)} خواب
+                                {property.bedrooms != null
+                                    ? toPersianNumber(property.bedrooms)
+                                    : "-"}
+                                خواب
                             </li>
                             <li className="flex items-center gap-1.5">
                                 <Bath size={14} aria-hidden="true" />
-                                {toPersianNumber(property.bathrooms)} حمام
+                                {property.bathrooms != null
+                                    ? toPersianNumber(property.bathrooms)
+                                    : "-"}
+                                حمام
                             </li>
                             <li className="flex items-center gap-1.5">
                                 <Ruler size={14} aria-hidden="true" />
-                                {formatArea(property.area_sqm)}
+                                {property.area_sqm != null
+                                    ? formatArea(property.area_sqm)
+                                    : "-"}
                             </li>
                         </ul>
 

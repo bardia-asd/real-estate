@@ -9,7 +9,7 @@ const PropertyDescription = ({ description }: { description: string }) => {
     const [expanded, setExpanded] = useState(false);
 
     return (
-        <section className="mt-9 border-t pt-8 sp">
+        <section className="mt-9 border-t pt-8">
             <h2 className="text-lg font-bold text-primary">توضیحات ملک</h2>
 
             <p

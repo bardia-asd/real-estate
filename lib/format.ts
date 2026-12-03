@@ -32,3 +32,13 @@ export const formatFurnishingStatus = (status: string | null): string => {
             return "ثبت نشده";
     }
 };
+
+export const formatDistance = (distance: number | null) => {
+    if (distance == null) return "-";
+
+    if (distance < 1000) return `${toPersianNumber(distance)} متر`;
+
+    const km = distance / 1000;
+
+    return `${toPersianNumber(km)} کیلومتر`;
+};

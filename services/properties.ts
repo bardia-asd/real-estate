@@ -1,7 +1,7 @@
 import { PropertyQuery } from "@/lib/properties/parse-query";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
-import { Amenity, PropertySummary } from "@/types/properties";
+import { Amenity, Property, PropertySummary } from "@/types/properties";
 import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
 
@@ -70,13 +70,13 @@ export const getProperties = async (
     const term = q.location ? sanitizeSearch(q.location) : "";
 
     const select = term
-        ? `${PROPERTY_SUMMARY_SELECT}, neighborhoods!inner(name_fa, city_fa)`
-        : `${PROPERTY_SUMMARY_SELECT}, neighborhoods(name_fa, city_fa)`;
+        ? `${PROPERTY_SUMMARY_SELECT}, neighborhoods!inner(name_fa)`
+        : `${PROPERTY_SUMMARY_SELECT}, neighborhoods(name_fa)`;
 
     let query = supabase.from("properties").select(select, { count: "exact" });
 
     if (term)
-        query = query.or(`name_fa.ilike.*${term}*,city_fa.ilike.*${term}*`, {
+        query = query.or(`name_fa.ilike.*${term}*`, {
             referencedTable: "neighborhoods",
         });
     if (q.types) query = query.eq("property_type", q.types);
@@ -116,10 +116,13 @@ export const getProperties = async (
 
     const { data, count, error } = await query;
 
-    if (error) {
-        console.error("[getProperties]", error);
+    if (error?.code === "PGRST103") return { items: [], total: 0 };
 
-        throw new Error("Failed to fetch properties", {
+    if (error) {
+        const info = `${error.code} | ${error.message} | ${error.details} | ${error.hint}`;
+        console.error(`[getProperties] ${info}`);
+
+        throw new Error(`Failed to fetch properties: ${info}`, {
             cause: error,
         });
     }
@@ -130,14 +133,16 @@ export const getProperties = async (
     };
 };
 
-export const getPropertyBySlug = async (slug: string) => {
+export const getPropertyBySlug = async (
+    slug: string,
+): Promise<Property | null> => {
     const cookieStore = await cookies();
     const supabase = createClient(cookieStore);
 
     const { data, error } = await supabase
         .from("properties")
         .select(
-            `*, neighborhoods(name_fa), property_images(id, storage_path, alt_text, is_cover)`,
+            `*, neighborhoods(name_fa), property_images(id, storage_path, alt_text, is_cover), property_nearby_places(id, category, place_count, nearest_distance_m), property_features(feature:features(id, name_fa))`,
         )
         .eq("slug", slug)
         .maybeSingle();

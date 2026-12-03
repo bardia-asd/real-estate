@@ -8,11 +8,11 @@ import {
 } from "@/lib/format";
 
 type PropertyDetailsProps = {
-    referenceCode: string;
+    referenceCode: string | null;
     propertyType: string;
     listingStatus: string;
     yearBuilt: number | null;
-    area: number;
+    area: number | null;
     floorNumber: number | null;
     heatingType: string | null;
     furnishingStatus: string | null;
@@ -34,7 +34,7 @@ const PropertyDetail = ({
         { label: "شناسه ملک", value: referenceCode ?? "ثبت نشده" },
         {
             label: "نوع ملک",
-            value: propertyType ? formatPropertyType(propertyType) : "ثبت نشده",
+            value: formatPropertyType(propertyType),
         },
         {
             label: "وضعیت آگهی",
@@ -65,19 +65,21 @@ const PropertyDetail = ({
         { label: "رتبه انرژی", value: energyRating ?? "ثبت نشده" },
     ];
 
-    console.log(details);
-
     return (
-        <Card className="grid gap-0 sm:grid-cols-2 divide-y divide-x divide-border lg:grid-cols-3 p-0 bg-muted">
-            {details.map(({ label, value }) => (
-                <div key={label} className="px-4 py-3.5 bg-card">
-                    <p className="mt-2.5 text-xs text-muted-foreground font-semibold">
-                        {label}
-                    </p>
-                    <p className="mt-1 font-bold text-primary">{value}</p>
-                </div>
-            ))}
-        </Card>
+        <section className="mt-9 border-t pt-8">
+            <h2 className="text-lg font-bold text-primary">مشخصات ملک</h2>
+
+            <Card className="mt-4 grid gap-0 sm:grid-cols-2 divide-y divide-x divide-border lg:grid-cols-3 p-0 bg-muted">
+                {details.map(({ label, value }) => (
+                    <div key={label} className="px-4 py-3.5 bg-card">
+                        <p className="mt-2.5 text-xs text-muted-foreground font-semibold">
+                            {label}
+                        </p>
+                        <p className="mt-1 font-bold text-primary">{value}</p>
+                    </div>
+                ))}
+            </Card>
+        </section>
     );
 };
 

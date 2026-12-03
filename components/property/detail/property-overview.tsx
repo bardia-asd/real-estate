@@ -4,9 +4,9 @@ import { PropertyType } from "@/types/properties";
 import { Bath, BedDouble, Building2, Ruler } from "lucide-react";
 
 type PropertyOverviewProps = {
-    bedrooms: number;
-    bathrooms: number;
-    area: number;
+    bedrooms: number | null;
+    bathrooms: number | null;
+    area: number | null;
     propertyType: PropertyType;
 };
 
@@ -19,17 +19,17 @@ const PropertyOverview = ({
     const details = [
         {
             label: "اتاق خواب",
-            value: toPersianNumber(bedrooms),
+            value: bedrooms != null ? toPersianNumber(bedrooms) : "-",
             icon: BedDouble,
         },
         {
             label: "حمام",
-            value: toPersianNumber(bathrooms),
+            value: bathrooms != null ? toPersianNumber(bathrooms) : "-",
             icon: Bath,
         },
         {
             label: "متراژ",
-            value: formatArea(area),
+            value: area != null ? formatArea(area) : "-",
             icon: Ruler,
         },
         {

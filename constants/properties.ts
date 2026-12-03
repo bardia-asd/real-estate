@@ -1,4 +1,15 @@
-import { BadgeCheck, FileCheck2, Headset, ShieldCheck } from "lucide-react";
+import {
+    BadgeCheck,
+    Bus,
+    FileCheck2,
+    GraduationCap,
+    Headset,
+    Hospital,
+    ShieldCheck,
+    ShoppingCart,
+    Trees,
+    Utensils,
+} from "lucide-react";
 
 export const PROPERTY_TYPES = [
     { label: "همه املاک", value: "any" },
@@ -145,3 +156,30 @@ export const PROPERTY_SORT_OPTIONS = [
     { value: "area_asc", label: "کمترین متراژ" },
     { value: "area_desc", label: "بیشترین متراژ" },
 ] as const;
+
+export const NEARBY_PLACE_CATEGORIES = {
+    schools: {
+        label: "مدارس",
+        icon: GraduationCap,
+    },
+    transport: {
+        label: "حمل‌ونقل عمومی",
+        icon: Bus,
+    },
+    supermarkets: {
+        label: "فروشگاه‌ها",
+        icon: ShoppingCart,
+    },
+    hospitals: {
+        label: "مراکز درمانی",
+        icon: Hospital,
+    },
+    restaurants: {
+        label: "رستوران‌ها",
+        icon: Utensils,
+    },
+    parks: {
+        label: "پارک‌ها",
+        icon: Trees,
+    },
+} as const;
