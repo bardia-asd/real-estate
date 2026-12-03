@@ -6,6 +6,26 @@ import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
 
 const PROPERTY_SUMMARY_SELECT = `id, title, price, slug, listing_type, is_featured, address, bedrooms, bathrooms, area_sqm, property_type,property_images(storage_path, alt_text, is_cover)`;
+const PROPERTY_SELECT = `
+  *,
+  neighborhoods (name_fa),
+  property_images (id, storage_path, alt_text, is_cover),
+  property_nearby_places (id, category, place_count, nearest_distance_m),
+  property_features (
+    feature:features (id, name_fa)
+  ),
+  agent:profiles!properties_agent_id_fkey (
+    id,
+    full_name,
+    agent_profiles (
+      agency_name,
+      photo_url,
+      contact_phone,
+      contact_email,
+      is_verified
+    )
+  )
+`;
 export const PAGE_SIZE = 6;
 
 type GetPropertiesResult = {
@@ -141,9 +161,7 @@ export const getPropertyBySlug = async (
 
     const { data, error } = await supabase
         .from("properties")
-        .select(
-            `*, neighborhoods(name_fa), property_images(id, storage_path, alt_text, is_cover), property_nearby_places(id, category, place_count, nearest_distance_m), property_features(feature:features(id, name_fa))`,
-        )
+        .select(PROPERTY_SELECT)
         .eq("slug", slug)
         .maybeSingle();
 

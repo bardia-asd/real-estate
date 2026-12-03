@@ -1,3 +1,4 @@
+import AgentList from "@/components/property/detail/agent-contact/agent-list";
 import NeighborhoodOverview from "@/components/property/detail/neighborhood-overview/neighborhood-overview";
 import PropertyDescription from "@/components/property/detail/property-description";
 import PropertyDetail from "@/components/property/detail/property-detail";
@@ -165,6 +166,10 @@ const PropertyDetailPage = async ({
                         energyRating={property.energy_rating}
                     />
                 </div>
+
+                <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+                    <AgentList agent={property.agent} />
+                </aside>
             </div>
         </Shell>
     );
