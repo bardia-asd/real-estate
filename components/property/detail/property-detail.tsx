@@ -67,7 +67,7 @@ const PropertyDetail = ({
 
     return (
         <section className="mt-9 border-t pt-8">
-            <h2 className="text-lg font-bold text-primary">مشخصات ملک</h2>
+            <h2 className="text-xl font-bold text-primary">مشخصات ملک</h2>
 
             <Card className="mt-4 grid gap-0 sm:grid-cols-2 divide-y divide-x divide-border lg:grid-cols-3 p-0 bg-muted">
                 {details.map(({ label, value }) => (

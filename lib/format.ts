@@ -20,6 +20,12 @@ export const formatYear = (year: number): string =>
         year: "numeric",
     }).format(new Date(year, 0, 1));
 
+export const formatTime = (time: string) => {
+    const [h, m] = time.split(":");
+
+    return `${toPersianNumber(h).padStart(2, "۰")}:${toPersianNumber(m).padStart(2, "۰")}`;
+};
+
 export const formatFurnishingStatus = (status: string | null): string => {
     switch (status) {
         case "furnished":

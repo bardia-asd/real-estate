@@ -145,7 +145,7 @@ const PropertyInquiryForm = () => {
                     </FieldDescription>
                 </Field>
 
-                <Button size="lg" type="submit" className="w-full">
+                <Button size="lg" type="submit">
                     ارسال درخواست
                 </Button>
             </FieldGroup>

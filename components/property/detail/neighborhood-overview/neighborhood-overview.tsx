@@ -23,7 +23,7 @@ type Props = {
 const NeighborhoodOverview = ({ address, lat, lon, nearbyPlaces }: Props) => {
     return (
         <section className="mt-9 border-t pt-8">
-            <h2 className="text-lg font-bold text-primary">محله را بشناسید</h2>
+            <h2 className="text-xl font-bold text-primary">محله را بشناسید</h2>
 
             {address && (
                 <p className="text-sm text-muted-foreground flex items-start mt-2.5 gap-1.5">

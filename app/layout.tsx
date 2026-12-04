@@ -7,6 +7,7 @@ import { vazirmatn } from "./fonts";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://real-estate-gold-six-66.vercel.app/"),
     title: {
         default: "کاشانه | خرید، فروش و اجاره ملک",
         template: "%s | کاشانه",

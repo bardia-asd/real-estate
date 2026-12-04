@@ -7,12 +7,7 @@ export const inquirySchema = z.object({
         .min(3, "نام باید حداقل ۳ کاراکتر باشد.")
         .max(100, "نام نمی‌تواند بیشتر از ۱۰۰ کاراکتر باشد."),
 
-    email: z
-        .string()
-        .trim()
-        .email("ایمیل معتبر نیست.")
-        .optional()
-        .or(z.literal("")),
+    email: z.email("ایمیل معتبر نیست.").optional().or(z.literal("")),
 
     phone: z
         .string()

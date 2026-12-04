@@ -7,13 +7,13 @@ import Image from "next/image";
 import Link from "next/link";
 import PropertyInquiryForm from "./property-inquiry-form";
 
-const AgentList = ({ agent }: { agent: Agent }) => {
+const AgentListing = ({ agent }: { agent: Agent }) => {
     return (
         <Card>
             <CardHeader>
-                <h2 className="text-lg font-bold text-primary">
+                <h3 className="text-lg font-bold text-primary">
                     مشاور این ملک
-                </h2>
+                </h3>
             </CardHeader>
 
             <CardContent>
@@ -66,4 +66,4 @@ const AgentList = ({ agent }: { agent: Agent }) => {
     );
 };
 
-export default AgentList;
+export default AgentListing;

@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Amenity, Property, PropertySummary } from "@/types/properties";
 import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 const PROPERTY_SUMMARY_SELECT = `id, title, price, slug, listing_type, is_featured, address, bedrooms, bathrooms, area_sqm, property_type,property_images(storage_path, alt_text, is_cover)`;
 const PROPERTY_SELECT = `
@@ -44,7 +45,7 @@ export const getFeaturedProperties = async (): Promise<PropertySummary[]> => {
         .select(PROPERTY_SUMMARY_SELECT)
         .eq("is_featured", true)
         .order("created_at", { ascending: false })
-        .range(0, 3);
+        .limit(4);
 
     if (error) {
         console.error("[getFeaturedProperties]", error);
@@ -153,18 +154,44 @@ export const getProperties = async (
     };
 };
 
-export const getPropertyBySlug = async (
-    slug: string,
-): Promise<Property | null> => {
+export const getPropertyBySlug = cache(
+    async (slug: string): Promise<Property | null> => {
+        const cookieStore = await cookies();
+        const supabase = createClient(cookieStore);
+
+        const { data, error } = await supabase
+            .from("properties")
+            .select(PROPERTY_SELECT)
+            .eq("slug", slug)
+            .maybeSingle();
+
+        if (error) throw new Error(error.message);
+        return data;
+    },
+);
+
+export const getSimilarProperties = async (
+    property: Property,
+): Promise<PropertySummary[]> => {
     const cookieStore = await cookies();
     const supabase = createClient(cookieStore);
 
     const { data, error } = await supabase
         .from("properties")
-        .select(PROPERTY_SELECT)
-        .eq("slug", slug)
-        .maybeSingle();
+        .select(PROPERTY_SUMMARY_SELECT)
+        .eq("listing_type", property.listing_type)
+        .eq("property_type", property.property_type)
+        .neq("id", property.id)
+        .order("created_at", { ascending: false })
+        .limit(4);
 
-    if (error) throw new Error(error.message);
-    return data;
+    if (error) {
+        console.error("[getSimilarProperties]", error);
+
+        throw new Error("Failed to fetch similar properties", {
+            cause: error,
+        });
+    }
+
+    return data ?? [];
 };

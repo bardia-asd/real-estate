@@ -1,4 +1,4 @@
-import { Amenity, Property } from "@/types/properties";
+import { Property } from "@/types/properties";
 import { cn } from "cn";
 import { Car, Check, MoveVertical, Warehouse } from "lucide-react";
 
@@ -16,7 +16,7 @@ const CORE_FEATURES = [
 const PropertyFeatures = ({ property, features }: Props) => {
     return (
         <section className="mt-9 border-t pt-8">
-            <h2 className="text-lg font-bold text-primary">
+            <h2 className="text-xl font-bold text-primary">
                 ویژگی‌ها و امکانات ملک
             </h2>
 

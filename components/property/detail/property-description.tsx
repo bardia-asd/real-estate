@@ -10,7 +10,7 @@ const PropertyDescription = ({ description }: { description: string }) => {
 
     return (
         <section className="mt-9 border-t pt-8">
-            <h2 className="text-lg font-bold text-primary">توضیحات ملک</h2>
+            <h2 className="text-xl font-bold text-primary">توضیحات ملک</h2>
 
             <p
                 className={cn(
