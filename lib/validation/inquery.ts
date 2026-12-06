@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const inquirySchema = z.object({
+    propertyId: z.uuid(),
+
     name: z
         .string()
         .trim()

@@ -1,6 +1,8 @@
 import z from "zod";
 
 export const apointmentSchema = z.object({
+    propertyId: z.uuid(),
+
     date: z.string().min(1, "لطفاً تاریخ بازدید را انتخاب کنید."),
 
     time: z.string().min(1, "لطفاً ساعت بازدید را انتخاب کنید."),

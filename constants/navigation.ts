@@ -1,7 +1,9 @@
 import {
+    CalendarDays,
     Heart,
     LayoutDashboard,
     LucideIcon,
+    MessageSquare,
     Settings,
     UserRound,
 } from "lucide-react";
@@ -64,5 +66,15 @@ export const USER_MENU_LINKS: UserMenuLink[] = [
     { title: "داشبورد", href: "/dashboard", icon: LayoutDashboard },
     { title: "پروفایل من", href: "/profile", icon: UserRound },
     { title: "ذخیره‌شده‌ها", href: "/dashboard/saved", icon: Heart },
+    {
+        title: "درخواست‌های من",
+        href: "/dashboard/inquiries",
+        icon: MessageSquare,
+    },
+    {
+        title: "قرارهای بازدید من",
+        href: "/dashboard/appointments",
+        icon: CalendarDays,
+    },
     { title: "تنظیمات", href: "/dashboard/settings", icon: Settings },
 ];

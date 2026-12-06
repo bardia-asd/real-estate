@@ -1,5 +1,6 @@
 "use client";
 
+import { bookAppointment } from "@/actions/viewing-request";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
@@ -18,7 +19,9 @@ import {
     AppointmentFormValues,
 } from "@/lib/validation/appointment";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { usePathname, useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 type DayOption = {
     value: string;
@@ -59,20 +62,53 @@ const getNextDays = () => {
     return dates;
 };
 
-const ViewingAppointmentForm = () => {
+const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
+    const router = useRouter();
+    const pathname = usePathname();
     const {
         register,
         handleSubmit,
+        setError,
         control,
-        formState: { errors },
+        reset,
+        formState: { errors, isSubmitting },
     } = useForm<AppointmentFormValues>({
         resolver: zodResolver(apointmentSchema),
-        defaultValues: { date: "", time: "", name: "", phone: "", email: "" },
+        defaultValues: {
+            propertyId,
+            date: "",
+            time: "",
+            name: "",
+            phone: "",
+            email: "",
+        },
     });
 
     const days = getNextDays();
 
-    const onSubmit = (data: AppointmentFormValues) => {};
+    const onSubmit = async (data: AppointmentFormValues) => {
+        const res = await bookAppointment(data);
+
+        if (res.error === "unauthenticated") {
+            router.push(`/signin?next=${encodeURIComponent(pathname)}`);
+            return;
+        }
+
+        if (res.error) {
+            setError("root.server", { type: "server", message: res.error });
+            return;
+        }
+
+        reset({
+            propertyId,
+            name: data.name,
+            phone: data.phone,
+            email: data.email,
+            date: data.date,
+            time: data.time,
+        });
+        toast.success("درخواست شما با موفقیت ثبت شد.");
+    };
 
     return (
         <Card>
@@ -220,8 +256,12 @@ const ViewingAppointmentForm = () => {
                             </Field>
                         </FieldGroup>
 
-                        <Button size="lg" type="submit">
-                            ثبت درخواست بازدید
+                        <FieldError errors={[errors.root?.server]} />
+
+                        <Button size="lg" type="submit" disabled={isSubmitting}>
+                            {isSubmitting
+                                ? "در حال ثبت درخواست..."
+                                : "ثبت درخواست بازدید"}
                         </Button>
                     </FieldGroup>
                 </form>

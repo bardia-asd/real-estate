@@ -7,7 +7,9 @@ import Image from "next/image";
 import Link from "next/link";
 import PropertyInquiryForm from "./property-inquiry-form";
 
-const AgentListing = ({ agent }: { agent: Agent }) => {
+type Props = { agent: Agent; propertyId: string };
+
+const AgentListing = ({ agent, propertyId }: Props) => {
     return (
         <Card>
             <CardHeader>
@@ -60,7 +62,7 @@ const AgentListing = ({ agent }: { agent: Agent }) => {
                     </Link>
                 </div>
 
-                <PropertyInquiryForm />
+                <PropertyInquiryForm propertyId={propertyId} />
             </CardContent>
         </Card>
     );

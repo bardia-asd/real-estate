@@ -280,8 +280,11 @@ const PropertyDetailPage = async ({ params }: Props) => {
 
                 {/* Sticky agent information and viewing appointment form */}
                 <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-                    <AgentListing agent={property.agent} />
-                    <ViewingAppointmentForm />
+                    <AgentListing
+                        agent={property.agent}
+                        propertyId={property.id}
+                    />
+                    <ViewingAppointmentForm propertyId={property.id} />
                 </aside>
             </div>
 

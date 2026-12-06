@@ -13,15 +13,23 @@ import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { InquiryFormValues, inquirySchema } from "@/lib/validation/inquery";
+import { sendInquiry } from "@/actions/inquiries";
+import { usePathname, useRouter } from "next/navigation";
+import { toast } from "sonner";
 
-const PropertyInquiryForm = () => {
+const PropertyInquiryForm = ({ propertyId }: { propertyId: string }) => {
+    const router = useRouter();
+    const pathname = usePathname();
     const {
         register,
         handleSubmit,
-        formState: { errors },
+        setError,
+        reset,
+        formState: { errors, isSubmitting },
     } = useForm({
         resolver: zodResolver(inquirySchema),
         defaultValues: {
+            propertyId,
             name: "",
             phone: "",
             email: "",
@@ -30,12 +38,33 @@ const PropertyInquiryForm = () => {
         },
     });
 
-    const onSubmit = (data: InquiryFormValues) => {};
+    const onSubmit = async (data: InquiryFormValues) => {
+        const res = await sendInquiry(data);
+
+        if (res.error === "unauthenticated") {
+            router.push(`/signin?next=${encodeURIComponent(pathname)}`);
+            return;
+        }
+
+        if (res.error) {
+            setError("root.server", { type: "server", message: res.error });
+            return;
+        }
+
+        reset({
+            propertyId,
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            message: "",
+        });
+        toast.success("درخواست شما با موفقیت ثبت شد.");
+    };
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="mt-5 border-t pt-5">
             <FieldGroup>
-                <Field>
+                <Field data-invalid={!!errors.name}>
                     <FieldLabel htmlFor="inquiry-name">
                         نام و نام خانوادگی
                         <span className="text-destructive text-xs">
@@ -44,27 +73,17 @@ const PropertyInquiryForm = () => {
                     </FieldLabel>
                     <Input
                         id="inquiry-name"
-                        type="text"
                         autoComplete="name"
-                        autoCapitalize="words"
-                        aria-required="true"
                         aria-invalid={!!errors.name}
-                        aria-describedby={
-                            errors.name ? "inquiry-name-error" : undefined
-                        }
                         placeholder="مثلاً علی محمدی"
-                        className="h-10 rounded-md"
+                        className="h-10"
                         {...register("name")}
                     />
-                    {errors.name && (
-                        <FieldError id="inquiry-name-error">
-                            {errors.name.message}
-                        </FieldError>
-                    )}
+                    <FieldError errors={[errors.name]} />
                 </Field>
 
                 <FieldGroup className="grid items-start gap-3 sm:grid-cols-2">
-                    <Field>
+                    <Field data-invalid={!!errors.phone}>
                         <FieldLabel htmlFor="inquiry-phone">
                             شماره تماس
                             <span className="text-destructive text-xs">
@@ -75,78 +94,49 @@ const PropertyInquiryForm = () => {
                             id="inquiry-phone"
                             type="tel"
                             autoComplete="tel"
-                            inputMode="tel"
                             dir="ltr"
-                            required
                             aria-invalid={!!errors.phone}
-                            aria-describedby={
-                                errors.phone ? "inquiry-phone-error" : undefined
-                            }
                             placeholder="09123456789"
-                            className="h-10 rounded-md"
+                            className="h-10"
                             {...register("phone")}
                         />
-                        {errors.phone && (
-                            <FieldError id="inquiry-phone-error">
-                                {errors.phone.message}
-                            </FieldError>
-                        )}
+                        <FieldError errors={[errors.phone]} />
                     </Field>
 
-                    <Field>
+                    <Field data-invalid={!!errors.email}>
                         <FieldLabel htmlFor="inquiry-email">ایمیل</FieldLabel>
                         <Input
                             id="inquiry-email"
                             type="email"
                             autoComplete="email"
-                            inputMode="email"
                             dir="ltr"
                             aria-invalid={!!errors.email}
-                            aria-describedby={
-                                errors.email ? "inquiry-email-error" : undefined
-                            }
                             placeholder="example@email.com"
-                            className="h-10 rounded-md"
+                            className="h-10"
                             {...register("email")}
                         />
-                        {errors.email && (
-                            <FieldError id="inquiry-email-error">
-                                {errors.email.message}
-                            </FieldError>
-                        )}
+                        <FieldError errors={[errors.email]} />
                     </Field>
                 </FieldGroup>
 
-                <Field>
+                <Field data-invalid={!!errors.message}>
                     <FieldLabel htmlFor="inquiry-message">پیام</FieldLabel>
                     <Textarea
                         id="inquiry-message"
-                        autoComplete="off"
                         maxLength={1000}
                         aria-invalid={!!errors.message}
-                        aria-describedby={
-                            errors.message
-                                ? "inquiry-message-error inquiry-message-hint"
-                                : "inquiry-message-hint"
-                        }
                         placeholder="پیام خود را بنویسید..."
-                        className="min-h-24 resize-none rounded-md"
+                        className="min-h-24 resize-none"
                         {...register("message")}
                     />
-
-                    {errors.message && (
-                        <FieldError id="inquiry-message-error">
-                            {errors.message.message}
-                        </FieldError>
-                    )}
-
-                    <FieldDescription id="inquiry-message-hint">
-                        حداکثر ۱۰۰۰ کاراکتر
-                    </FieldDescription>
+                    <FieldDescription>حداکثر ۱۰۰۰ کاراکتر</FieldDescription>
+                    <FieldError errors={[errors.message]} />
                 </Field>
 
-                <Button size="lg" type="submit">
-                    ارسال درخواست
+                <FieldError errors={[errors.root?.server]} />
+
+                <Button size="lg" type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "در حال ارسال..." : "ارسال درخواست"}
                 </Button>
             </FieldGroup>
         </form>
