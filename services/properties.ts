@@ -1,10 +1,7 @@
 import { PropertyQuery } from "@/lib/properties/parse-query";
 import { createPublicClient } from "@/lib/supabase/public";
-import { createClient } from "@/lib/supabase/server";
 import { Amenity, Property, PropertySummary } from "@/types/properties";
-import { cacheLife } from "next/cache";
-import { cookies } from "next/headers";
-import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 
 const PROPERTY_SUMMARY_SELECT = `id, title, price, slug, listing_type, is_featured, address, bedrooms, bathrooms, area_sqm, property_type,property_images(storage_path, alt_text, is_cover)`;
 const PROPERTY_SELECT = `
@@ -17,7 +14,7 @@ const PROPERTY_SELECT = `
   ),
   agent:profiles!properties_agent_id_fkey (
     id,
-    full_name,
+    name,
     agent_profiles (
       agency_name,
       photo_url,
@@ -37,8 +34,11 @@ type GetPropertiesResult = {
 const sanitizeSearch = (s: string) => s.replace(/[%_\\,()"*]/g, " ").trim();
 
 export const getFeaturedProperties = async (): Promise<PropertySummary[]> => {
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
+    "use cache";
+    cacheLife("hours");
+    cacheTag("properties");
+
+    const supabase = createPublicClient();
 
     const { data, error } = await supabase
         .from("properties")
@@ -49,7 +49,6 @@ export const getFeaturedProperties = async (): Promise<PropertySummary[]> => {
 
     if (error) {
         console.error("[getFeaturedProperties]", error);
-
         throw new Error("Failed to fetch featured properties", {
             cause: error,
         });
@@ -85,6 +84,7 @@ export const getProperties = async (
 ): Promise<GetPropertiesResult> => {
     "use cache";
     cacheLife("hours");
+    cacheTag("properties");
 
     const supabase = createPublicClient();
 
@@ -154,43 +154,48 @@ export const getProperties = async (
     };
 };
 
-export const getPropertyBySlug = cache(
-    async (slug: string): Promise<Property | null> => {
-        const cookieStore = await cookies();
-        const supabase = createClient(cookieStore);
+export const getPropertyBySlug = async (
+    slug: string,
+): Promise<Property | null> => {
+    "use cache";
+    cacheLife("hours");
+    cacheTag("properties", `property:${slug}`);
 
-        const { data, error } = await supabase
-            .from("properties")
-            .select(PROPERTY_SELECT)
-            .eq("slug", slug)
-            .maybeSingle();
+    const supabase = createPublicClient();
 
-        if (error) throw new Error(error.message);
-        return data;
-    },
-);
+    const { data, error } = await supabase
+        .from("properties")
+        .select(PROPERTY_SELECT)
+        .eq("slug", slug)
+        .maybeSingle();
+
+    if (error) throw new Error(error.message);
+    return data;
+};
 
 export const getSimilarProperties = async (
-    property: Property,
+    id: string,
+    listingType: Property["listing_type"],
+    propertyType: Property["property_type"],
 ): Promise<PropertySummary[]> => {
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
+    "use cache";
+    cacheLife("hours");
+    cacheTag("properties");
+
+    const supabase = createPublicClient();
 
     const { data, error } = await supabase
         .from("properties")
         .select(PROPERTY_SUMMARY_SELECT)
-        .eq("listing_type", property.listing_type)
-        .eq("property_type", property.property_type)
-        .neq("id", property.id)
+        .eq("listing_type", listingType)
+        .eq("property_type", propertyType)
+        .neq("id", id)
         .order("created_at", { ascending: false })
         .limit(4);
 
     if (error) {
         console.error("[getSimilarProperties]", error);
-
-        throw new Error("Failed to fetch similar properties", {
-            cause: error,
-        });
+        throw new Error("Failed to fetch similar properties", { cause: error });
     }
 
     return data ?? [];

@@ -66,7 +66,7 @@ export interface AgentProfile {
 
 export interface Agent {
     id: string;
-    full_name: string;
+    name: string;
     agent_profiles: AgentProfile | null;
 }
 

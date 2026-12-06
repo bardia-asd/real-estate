@@ -14,7 +14,6 @@ const PropertyResults = async ({
     const query = parsePropertyQuery(params);
 
     const { items: properties, total } = await getProperties(query);
-    console.log(properties);
 
     return (
         <div className="mt-6">

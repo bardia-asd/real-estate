@@ -4,6 +4,8 @@ import { type NextRequest, NextResponse } from "next/server";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
+const AUTH_ROUTES = ["/signin", "/signup"];
+
 export const updateSession = async (request: NextRequest) => {
     let supabaseResponse = NextResponse.next({ request });
 
@@ -28,11 +30,25 @@ export const updateSession = async (request: NextRequest) => {
         data: { user },
     } = await supabase.auth.getUser();
 
-    // Protect the dashboard
-    if (!user && request.nextUrl.pathname.startsWith("/dashboard")) {
+    const { pathname } = request.nextUrl;
+
+    if (!user && pathname.startsWith("/dashboard")) {
         const url = request.nextUrl.clone();
-        url.pathname = "/login";
+        url.pathname = "/signin";
         return NextResponse.redirect(url);
+    }
+
+    if (user && AUTH_ROUTES.includes(pathname)) {
+        const url = request.nextUrl.clone();
+        url.pathname = "/";
+
+        const redirect = NextResponse.redirect(url);
+
+        supabaseResponse.cookies.getAll().forEach((cookie) => {
+            redirect.cookies.set(cookie);
+        });
+
+        return redirect;
     }
 
     return supabaseResponse;

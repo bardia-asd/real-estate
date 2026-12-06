@@ -20,7 +20,7 @@ const AgentListing = ({ agent }: { agent: Agent }) => {
                 <div className="mt-3.5 flex items-center gap-3.5">
                     <Image
                         src={getAgentImageUrl(agent.agent_profiles?.photo_url)}
-                        alt={agent.full_name}
+                        alt={agent.name}
                         width={64}
                         height={64}
                         className="size-16 object-cover"
@@ -28,7 +28,7 @@ const AgentListing = ({ agent }: { agent: Agent }) => {
 
                     <div className="min-w-0">
                         <p className="truncate font-bold text-primary">
-                            {agent.full_name}
+                            {agent.name}
                         </p>
                         <p className="truncate text-xs text-muted-foreground">
                             {agent.agent_profiles?.agency_name}

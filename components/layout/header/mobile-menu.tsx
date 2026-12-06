@@ -2,12 +2,12 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, Plus, Scale, X } from "lucide-react";
+import { Menu, Plus, Scale, UserRound, X } from "lucide-react";
 
-import { Button } from "../ui/button";
 import { cn } from "cn";
 import { MOBILE_NAV_LINKS } from "@/constants/navigation";
 import { useIsActive } from "@/hooks/use-is-active";
+import { Button } from "@/components/ui/button";
 
 const MobileNavLinks = ({ onNavigate }: { onNavigate: () => void }) => {
     const isLinkActive = useIsActive();
@@ -47,7 +47,7 @@ const MobileNavLinks = ({ onNavigate }: { onNavigate: () => void }) => {
     );
 };
 
-const MobileMenu = () => {
+const MobileMenu = ({ isAuthenticated }: { isAuthenticated: boolean }) => {
     const [open, setOpen] = useState(false);
 
     // Close the menu when needed
@@ -131,11 +131,21 @@ const MobileMenu = () => {
                                 </Link>
                             </Button>
 
-                            <Button variant="outline" size="lg" asChild>
-                                <Link href="/signin" onClick={close}>
-                                    <span>ورود | ثبت‌نام</span>
-                                </Link>
-                            </Button>
+                            {isAuthenticated ? (
+                                <Button variant="outline" size="lg" asChild>
+                                    <Link href="/profile" onClick={close}>
+                                        <UserRound />
+                                        <span>پروفایل من</span>
+                                    </Link>
+                                </Button>
+                            ) : (
+                                <Button variant="outline" size="lg" asChild>
+                                    <Link href="/signin" onClick={close}>
+                                        <UserRound />
+                                        <span>ورود | ثبت‌نام</span>
+                                    </Link>
+                                </Button>
+                            )}
                         </div>
                     </div>
                 </div>

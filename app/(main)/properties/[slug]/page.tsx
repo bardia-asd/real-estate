@@ -122,7 +122,11 @@ const PropertyDetailPage = async ({ params }: Props) => {
     if (!property) notFound();
 
     // Fetch similar listings based on the current property
-    const similarProperties = await getSimilarProperties(property);
+    const similarProperties = await getSimilarProperties(
+        property.id,
+        property.listing_type,
+        property.property_type,
+    );
 
     return (
         <Shell className="pb-24 pt-6 lg:pb-16 lg:pt-8">

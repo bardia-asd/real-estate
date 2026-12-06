@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
 import { RTLProvider } from "@/providers/direction-provider";
 import { vazirmatn } from "./fonts";
 import { Toaster } from "@/components/ui/sonner";
@@ -28,9 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={`${vazirmatn.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
                 <RTLProvider>
-                    <Header />
-                    <main className="flex-1 flex flex-col">{children}</main>
-                    <Footer />
+                    {children}
                     <Toaster position="bottom-right" />
                 </RTLProvider>
             </body>

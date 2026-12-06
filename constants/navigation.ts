@@ -1,3 +1,17 @@
+import {
+    Heart,
+    LayoutDashboard,
+    LucideIcon,
+    Settings,
+    UserRound,
+} from "lucide-react";
+
+export type UserMenuLink = {
+    title: string;
+    href: string;
+    icon: LucideIcon;
+};
+
 export type NavLink = {
     title: string;
     href: string;
@@ -44,4 +58,11 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
             { title: "حریم خصوصی", href: "/privacy" },
         ],
     },
+];
+
+export const USER_MENU_LINKS: UserMenuLink[] = [
+    { title: "داشبورد", href: "/dashboard", icon: LayoutDashboard },
+    { title: "پروفایل من", href: "/profile", icon: UserRound },
+    { title: "ذخیره‌شده‌ها", href: "/dashboard/saved", icon: Heart },
+    { title: "تنظیمات", href: "/dashboard/settings", icon: Settings },
 ];
