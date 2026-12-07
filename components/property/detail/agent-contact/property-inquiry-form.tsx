@@ -14,12 +14,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { InquiryFormValues, inquirySchema } from "@/lib/validation/inquery";
 import { sendInquiry } from "@/actions/inquiries";
-import { usePathname, useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useAuthRedirect } from "@/hooks/use-auth-redirect";
 
 const PropertyInquiryForm = ({ propertyId }: { propertyId: string }) => {
-    const router = useRouter();
-    const pathname = usePathname();
     const {
         register,
         handleSubmit,
@@ -37,12 +35,13 @@ const PropertyInquiryForm = ({ propertyId }: { propertyId: string }) => {
                 "سلام، من به این ملک علاقه‌مند هستم. لطفاً برای ارائه اطلاعات بیشتر و هماهنگی بازدید با من تماس بگیرید.",
         },
     });
+    const { redirectToSignin } = useAuthRedirect();
 
     const onSubmit = async (data: InquiryFormValues) => {
         const res = await sendInquiry(data);
 
         if (res.error === "unauthenticated") {
-            router.push(`/signin?next=${encodeURIComponent(pathname)}`);
+            redirectToSignin();
             return;
         }
 

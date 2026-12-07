@@ -2,8 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import SigninForm from "@/components/auth/signin-form";
 import { Button } from "@/components/ui/button";
+import { Suspense } from "react";
 
-const SigninPage = () => {
+type SearchParams = { searchParams: Promise<{ next?: string }> };
+
+const SigninPage = ({ searchParams }: SearchParams) => {
     return (
         <div className="space-y-6">
             <div className="lg:hidden">
@@ -27,16 +30,34 @@ const SigninPage = () => {
                 </p>
             </header>
 
-            <SigninForm />
+            <Suspense>
+                <SigninForm />
+            </Suspense>
 
-            <p className="text-center text-sm text-muted-foreground">
-                حساب کاربری ندارید؟
-                <Button asChild variant="link">
-                    <Link href="/signup">ثبت‌نام کنید</Link>
-                </Button>
-            </p>
+            <Suspense fallback={<SignupLink href="/signup" />}>
+                <SignupLinkWithNext searchParams={searchParams} />
+            </Suspense>
         </div>
     );
 };
+
+async function SignupLinkWithNext({ searchParams }: SearchParams) {
+    const { next } = await searchParams;
+    const safeNext = next
+        ? `/signup?next=${encodeURIComponent(next)}`
+        : "/signup";
+    return <SignupLink href={safeNext} />;
+}
+
+function SignupLink({ href }: { href: string }) {
+    return (
+        <p className="text-center text-sm text-muted-foreground">
+            حساب کاربری ندارید؟{" "}
+            <Button variant="link">
+                <Link href={href}>ثبت نام</Link>
+            </Button>
+        </p>
+    );
+}
 
 export default SigninPage;

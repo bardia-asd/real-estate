@@ -20,16 +20,16 @@ import { signinSchema, SigninValues } from "@/lib/validation/auth";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { signin } from "@/actions/auth";
-import { useRouter } from "next/navigation";
+import { useAuthRedirect } from "@/hooks/use-auth-redirect";
 
 const SigninForm = () => {
-    const router = useRouter();
     const {
         register,
         handleSubmit,
         setError,
         formState: { errors, isSubmitting },
     } = useForm<SigninValues>({ resolver: zodResolver(signinSchema) });
+    const { redirectAfterSignin } = useAuthRedirect();
 
     const [showPassword, setShowPassword] = useState(false);
 
@@ -44,7 +44,7 @@ const SigninForm = () => {
             return;
         }
 
-        router.replace("/");
+        redirectAfterSignin();
     };
 
     return (

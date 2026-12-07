@@ -13,13 +13,13 @@ import {
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { TIME_SLOTS } from "@/constants/properties";
+import { useAuthRedirect } from "@/hooks/use-auth-redirect";
 import { formatTime } from "@/lib/format";
 import {
     apointmentSchema,
     AppointmentFormValues,
 } from "@/lib/validation/appointment";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { usePathname, useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -63,8 +63,6 @@ const getNextDays = () => {
 };
 
 const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
-    const router = useRouter();
-    const pathname = usePathname();
     const {
         register,
         handleSubmit,
@@ -83,6 +81,7 @@ const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
             email: "",
         },
     });
+    const { redirectToSignin } = useAuthRedirect();
 
     const days = getNextDays();
 
@@ -90,7 +89,7 @@ const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
         const res = await bookAppointment(data);
 
         if (res.error === "unauthenticated") {
-            router.push(`/signin?next=${encodeURIComponent(pathname)}`);
+            redirectToSignin();
             return;
         }
 

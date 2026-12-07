@@ -17,10 +17,9 @@ import {
 } from "../ui/input-group";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useAuthRedirect } from "@/hooks/use-auth-redirect";
 
 const SignupForm = () => {
-    const router = useRouter();
     const {
         register,
         handleSubmit,
@@ -37,6 +36,7 @@ const SignupForm = () => {
             acceptTerms: false,
         },
     });
+    const { redirectAfterSignin } = useAuthRedirect();
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -52,7 +52,7 @@ const SignupForm = () => {
             return;
         }
 
-        router.replace("/");
+        redirectAfterSignin();
     };
 
     return (

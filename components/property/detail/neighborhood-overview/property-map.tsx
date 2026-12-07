@@ -5,6 +5,7 @@ import L, { type LatLngExpression } from "leaflet";
 import { MapContainer, Marker, TileLayer } from "react-leaflet";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const pinIcon = L.divIcon({
     className: "",
@@ -16,6 +17,17 @@ const pinIcon = L.divIcon({
 });
 
 const PropertyMap = ({ lat, lon }: { lat: number; lon: number }) => {
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+        return () => setMounted(false);
+    }, []);
+
+    if (!mounted) {
+        return <div className="mt-4 h-80 animate-pulse rounded-2xl bg-muted" />;
+    }
+
     const position: LatLngExpression = [lat, lon];
 
     return (
