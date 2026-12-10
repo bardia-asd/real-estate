@@ -1,3 +1,5 @@
+import { Agent } from "./agent";
+
 export type ListingType = "sale" | "rent";
 
 export type PropertyType =
@@ -56,20 +58,6 @@ export interface Amenity {
     name_fa: string;
 }
 
-export interface AgentProfile {
-    agency_name: string | null;
-    photo_url: string | null;
-    contact_phone: string | null;
-    contact_email: string | null;
-    is_verified: boolean;
-}
-
-export interface Agent {
-    id: string;
-    name: string;
-    agent_profiles: AgentProfile | null;
-}
-
 export interface Property {
     id: string;
     agent_id: string;
@@ -115,7 +103,7 @@ export interface Property {
     updated_at: string;
 
     // Relations
-    agent: Agent;
+    agent: Pick<Agent, "id" | "name" | "agent_profiles">;
     property_images: PropertyImage[];
     neighborhoods: { name_fa: string } | null;
     property_nearby_places: PropertyNearbyPlace[];

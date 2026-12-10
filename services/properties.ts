@@ -3,8 +3,8 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { Amenity, Property, PropertySummary } from "@/types/properties";
 import { cacheLife, cacheTag } from "next/cache";
 
-const PROPERTY_SUMMARY_SELECT = `id, title, price, slug, listing_type, is_featured, address, bedrooms, bathrooms, area_sqm, property_type,property_images(storage_path, alt_text, is_cover)`;
-const PROPERTY_SELECT = `
+export const PROPERTY_SUMMARY_SELECT = `id, title, price, slug, listing_type, is_featured, address, bedrooms, bathrooms, area_sqm, property_type,property_images(storage_path, alt_text, is_cover)`;
+export const PROPERTY_SELECT = `
   *,
   neighborhoods (name_fa),
   property_images (id, storage_path, alt_text, is_cover),

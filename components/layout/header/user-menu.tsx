@@ -25,6 +25,7 @@ const UserMenu = async ({ profile }: { profile: UserProfile | null }) => {
                         <Avatar size="sm">
                             <AvatarImage
                                 src={profile.avatar_url ?? undefined}
+                                alt={profile.name}
                             />
                             <AvatarFallback>
                                 {profile.name.slice(0, 1)}
@@ -38,7 +39,10 @@ const UserMenu = async ({ profile }: { profile: UserProfile | null }) => {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-60">
                 {USER_MENU_LINKS.map(({ title, href, icon: Icon }) => (
-                    <DropdownMenuItem key={href} asChild className="h-10 cursor-pointer">
+                    <DropdownMenuItem
+                        key={href}
+                        asChild
+                        className="h-10 cursor-pointer">
                         <Link href={href}>
                             <Icon />
                             {title}

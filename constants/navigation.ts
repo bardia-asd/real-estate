@@ -5,7 +5,6 @@ import {
     LucideIcon,
     MessageSquare,
     Settings,
-    UserRound,
 } from "lucide-react";
 
 export type UserMenuLink = {
@@ -64,8 +63,7 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
 
 export const USER_MENU_LINKS: UserMenuLink[] = [
     { title: "داشبورد", href: "/dashboard", icon: LayoutDashboard },
-    { title: "پروفایل من", href: "/profile", icon: UserRound },
-    { title: "ذخیره‌شده‌ها", href: "/dashboard/saved", icon: Heart },
+    { title: "ذخیره‌شده‌ها", href: "/dashboard/favourite", icon: Heart },
     {
         title: "درخواست‌های من",
         href: "/dashboard/inquiries",

@@ -15,16 +15,18 @@ import { getPropertyImageUrl } from "@/lib/storage";
 
 import { Badge } from "../ui/badge";
 import { Card, CardContent, CardDescription, CardFooter } from "../ui/card";
-import { PropertyCardActions } from "./property-card-actions";
+import PropertyActions from "./property-actions";
 import { cn } from "cn";
+import { getFavoriteIds } from "@/services/favorites";
 
-const PropertyCard = ({
-    property,
-    view = "grid",
-}: {
+type Props = {
     property: PropertySummary;
     view?: "grid" | "list";
-}) => {
+};
+
+const PropertyCard = async ({ property, view = "grid" }: Props) => {
+    const favoriteIds = await getFavoriteIds();
+
     const isList = view === "list";
 
     // Use the designated cover image, or fall back to the first available image
@@ -78,7 +80,11 @@ const PropertyCard = ({
                             <span />
                         )}
 
-                        <PropertyCardActions title={property.title} />
+                        <PropertyActions
+                            title={property.title}
+                            isFavorite={favoriteIds.has(property.id)}
+                            propertyId={property.id}
+                        />
                     </div>
                 </div>
 

@@ -19,7 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signinSchema, SigninValues } from "@/lib/validation/auth";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import { signin } from "@/actions/auth";
+import { signin } from "@/lib/actions/auth";
 import { useAuthRedirect } from "@/hooks/use-auth-redirect";
 
 const SigninForm = () => {

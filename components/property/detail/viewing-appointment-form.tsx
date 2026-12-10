@@ -1,6 +1,6 @@
 "use client";
 
-import { bookAppointment } from "@/actions/viewing-request";
+import { bookAppointment } from "@/lib/actions/viewing-request";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {

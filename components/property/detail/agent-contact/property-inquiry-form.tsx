@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { InquiryFormValues, inquirySchema } from "@/lib/validation/inquery";
-import { sendInquiry } from "@/actions/inquiries";
+import { sendInquiry } from "@/lib/actions/inquiries";
 import { toast } from "sonner";
 import { useAuthRedirect } from "@/hooks/use-auth-redirect";
 

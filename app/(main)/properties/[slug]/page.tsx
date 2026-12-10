@@ -1,4 +1,4 @@
-import { Heart, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -15,7 +15,6 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Button } from "@/components/ui/button";
 import Shell from "@/components/ui/shell";
 
 import AgentListing from "@/components/property/detail/agent-contact/agent-listing";
@@ -29,6 +28,8 @@ import PropertyReference from "@/components/property/detail/property-reference";
 import SharePropertyButton from "@/components/property/detail/share-property-button";
 import SimilarProperties from "@/components/property/detail/similar-properties";
 import ViewingAppointmentForm from "@/components/property/detail/viewing-appointment-form";
+import { getFavoriteIds } from "@/services/favorites";
+import FavoriteButton from "@/components/property/favourite-button";
 
 type Props = {
     params: Promise<{ slug: string }>;
@@ -122,11 +123,14 @@ const PropertyDetailPage = async ({ params }: Props) => {
     if (!property) notFound();
 
     // Fetch similar listings based on the current property
-    const similarProperties = await getSimilarProperties(
-        property.id,
-        property.listing_type,
-        property.property_type,
-    );
+    const [similarProperties, favoriteIds] = await Promise.all([
+        getSimilarProperties(
+            property.id,
+            property.listing_type,
+            property.property_type,
+        ),
+        getFavoriteIds(),
+    ]);
 
     return (
         <Shell className="pb-24 pt-6 lg:pb-16 lg:pt-8">
@@ -214,12 +218,14 @@ const PropertyDetailPage = async ({ params }: Props) => {
 
                     {/* Property actions */}
                     <div className="flex items-center gap-2">
-                        <Button
+                        <FavoriteButton
+                            title={property.title}
+                            propertyId={property.id}
+                            isFavorite={favoriteIds.has(property.id)}
                             size="icon-lg"
                             variant="outline"
-                            className="rounded-full">
-                            <Heart />
-                        </Button>
+                            className="rounded-full"
+                        />
                         <SharePropertyButton title={property.title} />
                     </div>
                 </div>

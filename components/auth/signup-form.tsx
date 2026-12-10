@@ -8,7 +8,7 @@ import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import Link from "next/link";
-import { signup } from "@/actions/auth";
+import { signup } from "@/lib/actions/auth";
 import {
     InputGroup,
     InputGroupAddon,

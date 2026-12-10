@@ -15,7 +15,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { logout } from "@/actions/auth";
+import { logout } from "@/lib/actions/auth";
 
 export function LogoutDialog() {
     const [pending, startTransition] = useTransition();

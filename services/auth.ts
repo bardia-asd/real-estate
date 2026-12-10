@@ -27,7 +27,7 @@ export const getProfile = cache(async (): Promise<UserProfile | null> => {
 
     const { data, error } = await supabase
         .from("profiles")
-        .select("id, name, avatar_url")
+        .select("id, name, avatar_url, email")
         .eq("id", user.id)
         .maybeSingle();
 

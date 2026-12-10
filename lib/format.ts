@@ -1,9 +1,26 @@
 import { PROPERTY_TYPES } from "@/constants/properties";
 
-const faNumber = new Intl.NumberFormat("fa-IR");
+const numberFormatter = new Intl.NumberFormat("fa-IR");
+const plainNumberFormatter = new Intl.NumberFormat("fa-IR", {
+    useGrouping: false,
+});
+const decimalFormatter = new Intl.NumberFormat("fa-IR", {
+    maximumFractionDigits: 1,
+});
+const dateFormatter = new Intl.DateTimeFormat("fa-IR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+});
+
+const FURNISHING_LABELS: Record<string, string> = {
+    furnished: "مبله",
+    semi_furnished: "نیمه‌مبله",
+    unfurnished: "بدون مبلمان",
+};
 
 export const toPersianNumber = (value: number | string): string =>
-    faNumber.format(Number(value));
+    numberFormatter.format(Number(value));
 
 export const formatPrice = (price: number, unit = "تومان"): string =>
     `${toPersianNumber(price)} ${unit}`;
@@ -11,40 +28,36 @@ export const formatPrice = (price: number, unit = "تومان"): string =>
 export const formatArea = (sqm: number): string =>
     `${toPersianNumber(sqm)} متر`;
 
-export function formatPropertyType(type: string) {
-    return PROPERTY_TYPES.find((item) => item.value === type)?.label ?? type;
-}
+export const formatPropertyType = (type: string): string =>
+    PROPERTY_TYPES.find((item) => item.value === type)?.label ?? type;
 
+/** Year without a thousands separator, e.g. ۱۴۰۲ (not ۱٬۴۰۲) */
 export const formatYear = (year: number): string =>
-    new Intl.DateTimeFormat("fa-IR", {
-        year: "numeric",
-    }).format(new Date(year, 0, 1));
+    plainNumberFormatter.format(year);
 
-export const formatTime = (time: string) => {
-    const [h, m] = time.split(":");
+/** "08:30" -> "۰۸:۳۰" */
+export const formatTime = (time: string): string => {
+    const [hours = "0", minutes = "0"] = time.split(":");
+    const pad = (part: string) =>
+        plainNumberFormatter.format(Number(part)).padStart(2, "۰");
 
-    return `${toPersianNumber(h).padStart(2, "۰")}:${toPersianNumber(m).padStart(2, "۰")}`;
+    return `${pad(hours)}:${pad(minutes)}`;
 };
 
-export const formatFurnishingStatus = (status: string | null): string => {
-    switch (status) {
-        case "furnished":
-            return "مبله";
-        case "semi_furnished":
-            return "نیمه‌مبله";
-        case "unfurnished":
-            return "بدون مبلمان";
-        default:
-            return "ثبت نشده";
-    }
+/** Weekday, day, month and year in the Persian calendar: "پنجشنبه ۱۹ آذر ۱۴۰۵" */
+export const formatDate = (date: Date | string | number): string => {
+    const value = date instanceof Date ? date : new Date(date);
+
+    return Number.isNaN(value.getTime()) ? "-" : dateFormatter.format(value);
 };
 
-export const formatDistance = (distance: number | null) => {
+export const formatFurnishingStatus = (status: string | null): string =>
+    (status && FURNISHING_LABELS[status]) || "ثبت نشده";
+
+export const formatDistance = (distance: number | null): string => {
     if (distance == null) return "-";
 
-    if (distance < 1000) return `${toPersianNumber(distance)} متر`;
-
-    const km = distance / 1000;
-
-    return `${toPersianNumber(km)} کیلومتر`;
+    return distance < 1000
+        ? `${toPersianNumber(distance)} متر`
+        : `${decimalFormatter.format(distance / 1000)} کیلومتر`;
 };
