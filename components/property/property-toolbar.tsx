@@ -15,8 +15,8 @@ import { Amenity } from "@/types/properties";
 import PropertyFiltersDrawer from "./property-filters/property-filters-drawer";
 import { useQueryParams } from "@/hooks/use-query-params";
 
-const DEFAULT_SORT = "newest";
-const DEFAULT_VIEW = "grid";
+export const DEFAULT_SORT = "newest";
+export const DEFAULT_VIEW = "grid";
 
 const PropertyToolbar = ({ amenities }: { amenities: Amenity[] }) => {
     const { get, set } = useQueryParams();
@@ -63,10 +63,7 @@ const PropertyToolbar = ({ amenities }: { amenities: Amenity[] }) => {
                         مرتب‌سازی بر اساس
                     </FieldLabel>
 
-                    <Select
-                        dir="rtl"
-                        value={sort}
-                        onValueChange={handleSortChange}>
+                    <Select value={sort} onValueChange={handleSortChange}>
                         <SelectTrigger
                             id="property-sort"
                             className="data-[size=default]:h-9 rounded-full px-3.5 bg-white">

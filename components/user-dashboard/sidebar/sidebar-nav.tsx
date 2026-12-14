@@ -11,8 +11,8 @@ const SidebarNav = () => {
     return (
         <nav aria-label="منوی داشبورد">
             <ul className="space-y-0.5">
-                {USER_MENU_LINKS.map(({ href, title, icon: Icon }) => {
-                    const active = isActive(href);
+                {USER_MENU_LINKS.map(({ href, title, icon: Icon, exact }) => {
+                    const active = isActive(href, { exact });
 
                     return (
                         <li key={href}>

@@ -2,8 +2,8 @@ import { PROPERTY_SORT_OPTIONS, PROPERTY_TYPES } from "@/constants/properties";
 import { ParamValue } from "@/hooks/use-query-params";
 import z from "zod";
 
-const SORT_VALUE = PROPERTY_SORT_OPTIONS.map((opt) => opt.value);
-const TYPE_VALUE = PROPERTY_TYPES.map((type) => type.value);
+export const SORT_VALUE = PROPERTY_SORT_OPTIONS.map((opt) => opt.value);
+export const TYPE_VALUE = PROPERTY_TYPES.map((type) => type.value);
 
 const num = z.coerce.number().positive().optional().catch(undefined);
 

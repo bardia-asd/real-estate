@@ -1,11 +1,11 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { getAgentImageUrl } from "@/lib/storage";
-import { Agent } from "@/types/properties";
 import { BadgeCheck, Mail, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import PropertyInquiryForm from "./property-inquiry-form";
+import { Agent } from "@/types/agent";
 
 type Props = { agent: Agent; propertyId: string };
 

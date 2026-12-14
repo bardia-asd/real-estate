@@ -19,6 +19,8 @@ export const getFavoriteIds = cache(async (): Promise<Set<string>> => {
 
 export const getFavoriteProperties = cache(
     async (limit?: number): Promise<PropertySummary[]> => {
+        await connection();
+
         const cookieStore = await cookies();
         const supabase = createClient(cookieStore);
 
@@ -28,6 +30,8 @@ export const getFavoriteProperties = cache(
             .order("created_at", { ascending: false });
 
         if (limit != undefined) query = query.limit(limit);
+
+        query = query.order("created_at", { ascending: false });
 
         const { data, error } = await query;
 
