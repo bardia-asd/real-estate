@@ -24,3 +24,10 @@ export interface Inquiry {
     property: InquiryProperty;
     agent: InquiryAgent;
 }
+
+export interface InquiriesStats {
+    total: number;
+    newCount: number;
+    contactedCount: number;
+    closedCount: number;
+}

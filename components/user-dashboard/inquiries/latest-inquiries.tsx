@@ -4,7 +4,7 @@ import { InquiryListItem } from "./inquiry-list-item";
 import { InquiriesEmptyState } from "@/components/empty-states/user-dashboard/inquiries-empty-state";
 
 const LatestInquiries = async () => {
-    const latest = await getMyInquiries(5);
+    const latest = await getMyInquiries({ limit: 5 });
     const isEmpty = latest.length === 0;
     console.log(latest);
 
