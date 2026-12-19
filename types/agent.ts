@@ -10,5 +10,5 @@ export interface Agent {
     id: string;
     name: string;
     agent_profiles: AgentProfile | null;
-    avatar_url: string | null;
+    avatar_url?: string | null;
 }

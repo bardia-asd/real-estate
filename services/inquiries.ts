@@ -28,7 +28,10 @@ export const getMyInquiries = cache(
         if (status) query = query.eq("status", status);
         if (limit !== undefined) query = query.limit(limit);
 
-        const { data, error } = await query.returns<Inquiry[]>();
+        const { data, error } = await query.overrideTypes<
+            Inquiry[],
+            { merge: false }
+        >();
 
         if (error) {
             console.error("[getMyInquiries]", error);

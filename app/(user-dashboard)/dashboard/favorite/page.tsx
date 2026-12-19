@@ -19,7 +19,7 @@ const FavoritePage = async ({ searchParams }: Props) => {
                 eyebrowLine={false}
                 as="h1"
                 eyebrow="علاقه‌مندی‌ها"
-                title="ملک‌های ذخیره‌شده شما"
+                title="ملک‌های ذخیره‌شده من"
                 description="همه ملک‌هایی که ذخیره کرده‌اید، یک‌جا و آماده برای بررسی دوباره."
             />
 

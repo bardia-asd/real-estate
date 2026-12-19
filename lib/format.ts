@@ -13,6 +13,17 @@ const dateFormatter = new Intl.DateTimeFormat("fa-IR", {
     year: "numeric",
 });
 
+const dateTimeFormatter = new Intl.DateTimeFormat("fa-IR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Tehran",
+});
+
 const FURNISHING_LABELS: Record<string, string> = {
     furnished: "مبله",
     semi_furnished: "نیمه‌مبله",
@@ -50,6 +61,9 @@ export const formatDate = (date: Date | string | number): string => {
 
     return Number.isNaN(value.getTime()) ? "-" : dateFormatter.format(value);
 };
+
+export const formatDateTime = (date: string): string =>
+    dateTimeFormatter.format(new Date(date));
 
 export const formatFurnishingStatus = (status: string | null): string =>
     (status && FURNISHING_LABELS[status]) || "ثبت نشده";

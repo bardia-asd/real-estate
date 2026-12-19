@@ -4,7 +4,7 @@ import {
 } from "@/components/skeletons/user-dashboard/dashboard-skeletons";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const loading = () => {
+const Loading = () => {
     return (
         <>
             {/* SectionHeader placeholder: eyebrow, title, description */}
@@ -26,4 +26,4 @@ const loading = () => {
     );
 };
 
-export default loading;
+export default Loading;

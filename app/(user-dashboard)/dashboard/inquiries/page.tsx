@@ -18,8 +18,6 @@ const InquiriesPage = async ({ searchParams }: Props) => {
         getMyInquiriesStats(),
     ]);
 
-    console.log(inquiries);
-
     return (
         <>
             <SectionHeader
