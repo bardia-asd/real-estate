@@ -32,5 +32,5 @@ export interface Appointment {
     status: AppointmentStatus;
 
     property: AppointmentProperty;
-    agent: AppointmentAgent | null;
+    agent: AppointmentAgent;
 }

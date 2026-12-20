@@ -1,11 +1,12 @@
 import z from "zod";
 
-export const apointmentSchema = z.object({
-    propertyId: z.uuid(),
-
+export const scheduleSchema = z.object({
     date: z.string().min(1, "لطفاً تاریخ بازدید را انتخاب کنید."),
-
     time: z.string().min(1, "لطفاً ساعت بازدید را انتخاب کنید."),
+});
+
+export const apointmentSchema = scheduleSchema.extend({
+    propertyId: z.uuid(),
 
     name: z
         .string()
@@ -23,4 +24,9 @@ export const apointmentSchema = z.object({
         .regex(/^[0-9۰-۹+\-\s()]+$/, "شماره تماس معتبر نیست."),
 });
 
+export const rescheduleSchema = scheduleSchema.extend({
+    appointmentId: z.string(),
+});
+
 export type AppointmentFormValues = z.infer<typeof apointmentSchema>;
+export type RescheduleFormValues = z.infer<typeof rescheduleSchema>;

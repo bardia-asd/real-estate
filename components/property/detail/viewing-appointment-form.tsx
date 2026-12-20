@@ -8,67 +8,26 @@ import {
     FieldError,
     FieldGroup,
     FieldLabel,
-    FieldLegend,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { TIME_SLOTS } from "@/constants/properties";
 import { useAuthRedirect } from "@/hooks/use-auth-redirect";
-import { formatTime } from "@/lib/format";
 import {
     apointmentSchema,
     AppointmentFormValues,
 } from "@/lib/validation/appointment";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
-
-type DayOption = {
-    value: string;
-    weekday: string;
-    day: string;
-    month: string;
-};
-
-const toLocalISO = (d: Date) =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-
-const getNextDays = () => {
-    const weekdayFmt = new Intl.DateTimeFormat("fa-IR", {
-        weekday: "long",
-    });
-    const dayFmt = new Intl.DateTimeFormat("fa-IR", {
-        day: "numeric",
-    });
-    const monthFmt = new Intl.DateTimeFormat("fa-IR", {
-        month: "long",
-    });
-
-    const dates: DayOption[] = [];
-    const today = new Date();
-
-    while (dates.length < 8) {
-        today.setDate(today.getDate() + 1);
-        if (today.getDate() === 5) continue;
-
-        dates.push({
-            value: toLocalISO(today),
-            weekday: weekdayFmt.format(today),
-            day: dayFmt.format(today),
-            month: monthFmt.format(today),
-        });
-    }
-
-    return dates;
-};
+import AppointmentSchedulePicker from "@/components/shared/appointment-schedule-picker";
 
 const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
     const {
         register,
         handleSubmit,
         setError,
-        control,
         reset,
+        control,
+        setValue,
         formState: { errors, isSubmitting },
     } = useForm<AppointmentFormValues>({
         resolver: zodResolver(apointmentSchema),
@@ -83,7 +42,8 @@ const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
     });
     const { redirectToSignin } = useAuthRedirect();
 
-    const days = getNextDays();
+    const date = useWatch({ control, name: "date" });
+    const time = useWatch({ control, name: "time" });
 
     const onSubmit = async (data: AppointmentFormValues) => {
         const res = await bookAppointment(data);
@@ -120,86 +80,23 @@ const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
             <CardContent>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <FieldGroup>
-                        <Controller
-                            name="date"
-                            control={control}
-                            render={({ field, fieldState }) => (
-                                <Field>
-                                    <FieldLegend>
-                                        تاریخ بازدید
-                                        <span className="text-destructive text-xs mr-1">
-                                            (الزامی)
-                                        </span>
-                                    </FieldLegend>
-
-                                    <ToggleGroup
-                                        type="single"
-                                        className="grid grid-cols-4"
-                                        value={field.value}
-                                        onValueChange={(v) =>
-                                            v && field.onChange(v)
-                                        }>
-                                        {days.map((d) => (
-                                            <ToggleGroupItem
-                                                key={d.value}
-                                                value={d.value}
-                                                variant="outline"
-                                                className="flex flex-col h-auto py-2">
-                                                <span className="text-xs opacity-70">
-                                                    {d.weekday}
-                                                </span>
-                                                <span className="font-bold text-sm">
-                                                    {d.day}
-                                                </span>
-                                                <span className="text-xs opacity-70">
-                                                    {d.month}
-                                                </span>
-                                            </ToggleGroupItem>
-                                        ))}
-                                    </ToggleGroup>
-                                    {fieldState.invalid && (
-                                        <FieldError
-                                            errors={[fieldState.error]}
-                                        />
-                                    )}
-                                </Field>
-                            )}
-                        />
-
-                        <Controller
-                            name="time"
-                            control={control}
-                            render={({ field, fieldState }) => (
-                                <Field>
-                                    <FieldLegend>
-                                        ساعت بازدید
-                                        <span className="text-destructive text-xs mr-1">
-                                            (الزامی)
-                                        </span>
-                                    </FieldLegend>
-                                    <ToggleGroup
-                                        type="single"
-                                        className="grid grid-cols-4"
-                                        value={field.value}
-                                        onValueChange={(v) =>
-                                            v && field.onChange(v)
-                                        }>
-                                        {TIME_SLOTS.map((t) => (
-                                            <ToggleGroupItem
-                                                key={t}
-                                                value={t}
-                                                variant="outline">
-                                                {formatTime(t)}
-                                            </ToggleGroupItem>
-                                        ))}
-                                    </ToggleGroup>{" "}
-                                    {fieldState.invalid && (
-                                        <FieldError
-                                            errors={[fieldState.error]}
-                                        />
-                                    )}
-                                </Field>
-                            )}
+                        <AppointmentSchedulePicker
+                            date={date}
+                            time={time}
+                            onDateChange={(v) =>
+                                setValue("date", v, {
+                                    shouldValidate: true,
+                                    shouldDirty: true,
+                                })
+                            }
+                            onTimeChange={(v) =>
+                                setValue("time", v, {
+                                    shouldValidate: true,
+                                    shouldDirty: true,
+                                })
+                            }
+                            dateError={errors.date?.message}
+                            timeError={errors.time?.message}
                         />
 
                         <FieldGroup className="pt-3.5 border-t">
