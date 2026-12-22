@@ -27,13 +27,13 @@ export const getProfile = cache(async (): Promise<UserProfile | null> => {
 
     const { data, error } = await supabase
         .from("profiles")
-        .select("id, name, avatar_url, email")
+        .select("id, name, avatar_url, email, phone")
         .eq("id", user.id)
         .maybeSingle();
 
     if (error) {
         console.error("[getProfile]", error);
-        return null;
+        throw new Error("Failed to fetch user profile.");
     }
 
     return data;
