@@ -133,7 +133,7 @@ const MobileMenu = ({ isAuthenticated }: { isAuthenticated: boolean }) => {
 
                             {isAuthenticated ? (
                                 <Button variant="outline" size="lg" asChild>
-                                    <Link href="/profile" onClick={close}>
+                                    <Link href="/dashboard" onClick={close}>
                                         <UserRound />
                                         <span>پروفایل من</span>
                                     </Link>

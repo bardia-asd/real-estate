@@ -1,4 +1,5 @@
 import SectionHeader from "@/components/section-header";
+import ChangeAvatarCard from "@/components/user-dashboard/settings/change-avatar-card";
 import ChangePasswordCard from "@/components/user-dashboard/settings/change-password-card";
 import DeleteAccountCard from "@/components/user-dashboard/settings/delete-account-card";
 import ProfileInformationCard from "@/components/user-dashboard/settings/profile-information-card";
@@ -21,6 +22,10 @@ const SettingsPage = async () => {
             />
 
             <div className="mt-8 space-y-10">
+                <ChangeAvatarCard
+                    avatarUrl={profile.avatar_url}
+                    name={profile.name}
+                />
                 <ProfileInformationCard profile={profile} />
                 <ChangePasswordCard />
                 <DeleteAccountCard />

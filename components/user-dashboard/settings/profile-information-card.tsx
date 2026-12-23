@@ -16,7 +16,7 @@ import {
     FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { updateProfile } from "@/lib/actions/auth";
+import { updateProfile } from "@/lib/actions/profile";
 import { profileSchema, ProfileValues } from "@/lib/validation/auth";
 import { UserProfile } from "@/types/auth";
 import { zodResolver } from "@hookform/resolvers/zod";

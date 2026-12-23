@@ -18,7 +18,7 @@ const AppointmentToolbar = () => {
         <ToggleGroup
             type="single"
             value={status}
-            onValueChange={handleChangeStatus}>
+            onValueChange={handleChangeStatus} className="flex-wrap">
             <ToggleGroupItem
                 value="all"
                 size="lg"

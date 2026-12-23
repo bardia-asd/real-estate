@@ -3,11 +3,9 @@
 import { createClient } from "@/lib/supabase/server";
 import {
     ChangePasswordValues,
-    ProfileValues,
     SigninValues,
     SignupValues,
     changePasswordSchema,
-    profileSchema,
     signinSchema,
     signupSchema,
 } from "@/lib/validation/auth";
@@ -66,37 +64,6 @@ export const signup = async (formData: SignupValues) => {
     }
 
     revalidatePath("/", "layout");
-    return { success: true };
-};
-
-export const updateProfile = async (formData: ProfileValues) => {
-    const parsed = profileSchema.safeParse(formData);
-    if (!parsed.success) return { error: "Invalid input" };
-
-    const { email, phone, name } = parsed.data;
-
-    const user = await getUser();
-    if (!user) return { error: "لطفاً دوباره وارد شوید." };
-
-    const cookieStore = await cookies();
-    const supabase = createClient(cookieStore);
-
-    const { error } = await supabase
-        .from("profiles")
-        .update({ name, phone: phone || null })
-        .eq("id", user.id);
-
-    if (error) {
-        console.error("[updateProfile]", error);
-        return { error: "ذخیره اطلاعات انجام نشد." };
-    }
-
-    if (email !== user.email) {
-        const { error: emailError } = await supabase.auth.updateUser({ email });
-        if (emailError) return { error: "تغییر ایمیل انجام نشد." };
-    }
-
-    revalidatePath("/dashboard", "layout");
     return { success: true };
 };
 
