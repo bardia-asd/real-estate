@@ -53,7 +53,7 @@ export interface PropertyFeature {
 }
 
 export interface Amenity {
-    id: number;
+    id: string;
     slug: string;
     name_fa: string;
 }

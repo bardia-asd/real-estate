@@ -16,6 +16,7 @@ import { InquiryFormValues, inquirySchema } from "@/lib/validation/inquery";
 import { sendInquiry } from "@/lib/actions/inquiries";
 import { toast } from "sonner";
 import { useAuthRedirect } from "@/hooks/use-auth-redirect";
+import RequiredIndicatore from "@/components/shared/required-indicatore";
 
 const PropertyInquiryForm = ({ propertyId }: { propertyId: string }) => {
     const {
@@ -66,9 +67,7 @@ const PropertyInquiryForm = ({ propertyId }: { propertyId: string }) => {
                 <Field data-invalid={!!errors.name}>
                     <FieldLabel htmlFor="inquiry-name">
                         نام و نام خانوادگی
-                        <span className="text-destructive text-xs">
-                            (الزامی)
-                        </span>
+                        <RequiredIndicatore />
                     </FieldLabel>
                     <Input
                         id="inquiry-name"
@@ -85,9 +84,7 @@ const PropertyInquiryForm = ({ propertyId }: { propertyId: string }) => {
                     <Field data-invalid={!!errors.phone}>
                         <FieldLabel htmlFor="inquiry-phone">
                             شماره تماس
-                            <span className="text-destructive text-xs">
-                                (الزامی)
-                            </span>
+                            <RequiredIndicatore />
                         </FieldLabel>
                         <Input
                             id="inquiry-phone"

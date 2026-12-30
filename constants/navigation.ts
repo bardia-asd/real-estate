@@ -47,7 +47,6 @@ export const FOOTER_LINK_GROUPS: FooterLinkGroup[] = [
         links: [
             { title: "محاسبه‌گر وام مسکن", href: "/mortgage-calculator" },
             { title: "مقایسه املاک", href: "/compare" },
-            { title: "علاقه‌مندی‌ها", href: "/favorites" },
         ],
     },
     {

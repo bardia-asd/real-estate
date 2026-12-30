@@ -19,6 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import AppointmentSchedulePicker from "@/components/shared/appointment-schedule-picker";
+import RequiredIndicatore from "@/components/shared/required-indicatore";
 
 const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
     const {
@@ -103,9 +104,7 @@ const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
                             <Field data-invalid={!!errors.name}>
                                 <FieldLabel htmlFor="name">
                                     نام و نام خانوادگی
-                                    <span className="text-destructive text-xs">
-                                        (الزامی)
-                                    </span>
+                                    <RequiredIndicatore />
                                 </FieldLabel>
                                 <Input
                                     id="name"
@@ -121,9 +120,7 @@ const ViewingAppointmentForm = ({ propertyId }: { propertyId: string }) => {
                             <Field data-invalid={!!errors.phone}>
                                 <FieldLabel htmlFor="phone">
                                     شماره تماس
-                                    <span className="text-destructive text-xs">
-                                        (الزامی)
-                                    </span>
+                                    <RequiredIndicatore />
                                 </FieldLabel>
                                 <Input
                                     id="phone"

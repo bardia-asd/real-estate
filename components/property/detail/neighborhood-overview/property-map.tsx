@@ -34,8 +34,8 @@ const PropertyMap = ({ lat, lon }: { lat: number; lon: number }) => {
         <MapContainer
             center={position}
             zoom={13}
-            scrollWheelZoom={false}
-            className="mt-4 h-80 w-full rounded-2xl">
+            scrollWheelZoom={true}
+            className="mt-4 h-80 w-full rounded-2xl z-0">
             <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

@@ -5,6 +5,7 @@ import { Field, FieldError, FieldGroup, FieldLegend } from "../ui/field";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { TIME_SLOTS } from "@/constants/properties";
 import { formatTime } from "@/lib/format";
+import RequiredIndicatore from "./required-indicatore";
 
 type Props = {
     date: string;
@@ -30,9 +31,7 @@ const AppointmentSchedulePicker = ({
             <Field data-invalid={!!dateError}>
                 <FieldLegend>
                     تاریخ بازدید
-                    <span className="text-destructive text-xs mr-1">
-                        (الزامی)
-                    </span>
+                    <RequiredIndicatore />
                 </FieldLegend>
                 <ToggleGroup
                     type="single"
@@ -61,9 +60,7 @@ const AppointmentSchedulePicker = ({
             <Field data-invalid={!!timeError}>
                 <FieldLegend>
                     ساعت بازدید
-                    <span className="text-destructive text-xs mr-1">
-                        (الزامی)
-                    </span>
+                    <RequiredIndicatore />
                 </FieldLegend>
                 <ToggleGroup
                     type="single"

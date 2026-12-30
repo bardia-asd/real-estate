@@ -24,7 +24,7 @@ const dateTimeFormatter = new Intl.DateTimeFormat("fa-IR", {
     timeZone: "Asia/Tehran",
 });
 
-const FURNISHING_LABELS: Record<string, string> = {
+export const FURNISHING_LABELS: Record<string, string> = {
     furnished: "مبله",
     semi_furnished: "نیمه‌مبله",
     unfurnished: "بدون مبلمان",

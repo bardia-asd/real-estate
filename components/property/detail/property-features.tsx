@@ -7,7 +7,7 @@ type Props = {
     features: Property["property_features"];
 };
 
-const CORE_FEATURES = [
+export const CORE_FEATURES = [
     { key: "has_parking", label: "پارکینگ", icon: Car },
     { key: "has_elevator", label: "آسانسور", icon: MoveVertical },
     { key: "has_storage", label: "انباری", icon: Warehouse },
